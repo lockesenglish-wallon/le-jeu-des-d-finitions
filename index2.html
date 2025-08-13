@@ -1,0 +1,299 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=windows-1252"/>
+	<title></title>
+	<meta name="generator" content="LibreOffice 6.2.4.2 (Windows)"/>
+	<meta name="created" content="2025-08-13T21:47:48.906000000"/>
+	<meta name="changed" content="2025-08-13T21:48:14.383000000"/>
+</head>
+<body lang="fr-FR" dir="ltr"><p>&lt;!DOCTYPE html&gt;</p>
+<p>&lt;html lang=&quot;fr&quot;&gt;</p>
+<p>&lt;head&gt;</p>
+<p>  &lt;meta charset=&quot;UTF-8&quot;&gt;</p>
+<p>  &lt;title&gt;Jeu de vocabulaire sportif&lt;/title&gt;</p>
+<p>  &lt;style&gt;</p>
+<p>    body {</p>
+<p>      font-family: Arial, sans-serif;</p>
+<p>      background: #f0f4f8;</p>
+<p>      text-align: center;</p>
+<p>      padding: 30px;</p>
+<p>    }</p>
+<p>    h1 {</p>
+<p>      color: #2c3e50;</p>
+<p>    }</p>
+<p>    .theme {</p>
+<p>      font-size: 1.2em;</p>
+<p>      margin-bottom: 10px;</p>
+<p>      color: #34495e;</p>
+<p>    }</p>
+<p>    .counter {</p>
+<p>      font-size: 1em;</p>
+<p>      margin-bottom: 20px;</p>
+<p>      color: #636e72;</p>
+<p>    }</p>
+<p>    .definition {</p>
+<p>      font-size: 1.4em;</p>
+<p>      margin: 20px 0;</p>
+<p>      color: #2d3436;</p>
+<p>    }</p>
+<p>    .choices {</p>
+<p>      display: flex;</p>
+<p>      flex-wrap: wrap;</p>
+<p>      justify-content: center;</p>
+<p>      gap: 10px;</p>
+<p>      margin-bottom: 30px;</p>
+<p>    }</p>
+<p>    .choices button {</p>
+<p>      padding: 10px 20px;</p>
+<p>      font-size: 1em;</p>
+<p>      border: none;</p>
+<p>      background-color: #74b9ff;</p>
+<p>      color: white;</p>
+<p>      border-radius: 5px;</p>
+<p>      cursor: pointer;</p>
+<p>    }</p>
+<p>    .choices button:hover {</p>
+<p>      background-color: #0984e3;</p>
+<p>    }</p>
+<p>    #result {</p>
+<p>      font-size: 1.2em;</p>
+<p>      margin-top: 20px;</p>
+<p>    }</p>
+<p>    #startBtn {</p>
+<p>      padding: 10px 20px;</p>
+<p>      font-size: 1em;</p>
+<p>      background-color: #00b894;</p>
+<p>      color: white;</p>
+<p>      border: none;</p>
+<p>      border-radius: 5px;</p>
+<p>      cursor: pointer;</p>
+<p>    }</p>
+<p>    #startBtn:hover {</p>
+<p>      background-color: #019875;</p>
+<p>    }</p>
+<p>  &lt;/style&gt;</p>
+<p>&lt;/head&gt;</p>
+<p>&lt;body&gt;</p>
+<p>  &lt;h1&gt;&#127919; Jeu de vocabulaire sportif&lt;/h1&gt;</p>
+<p>  &lt;button id=&quot;startBtn&quot;&gt;Commencer le jeu&lt;/button&gt;</p>
+<p>  &lt;div class=&quot;theme&quot; id=&quot;theme&quot;&gt;&lt;/div&gt;</p>
+<p>  &lt;div class=&quot;counter&quot; id=&quot;counter&quot;&gt;&lt;/div&gt;</p>
+<p>  &lt;div class=&quot;definition&quot; id=&quot;definition&quot;&gt;&lt;/div&gt;</p>
+<p>  &lt;div class=&quot;choices&quot; id=&quot;choices&quot;&gt;&lt;/div&gt;</p>
+<p>  &lt;div id=&quot;result&quot;&gt;&lt;/div&gt;</p>
+<p><br/>
+<br/>
+
+</p>
+<p>  &lt;script&gt;</p>
+<p>    const themes = {</p>
+<p>      &quot;&#127939;&zwj;&#9794;&#65039; Sport et Joueurs&quot;:
+{</p>
+<p>        athlete: &quot;personne qui pratique un sport
+r&eacute;guli&egrave;rement et avec s&eacute;rieux.&quot;,</p>
+<p>        team: &quot;groupe de personnes qui jouent ensemble pour
+atteindre un objectif commun.&quot;,</p>
+<p>        player: &quot;personne qui participe activement &agrave;
+un jeu ou un sport.&quot;,</p>
+<p>        coach: &quot;personne qui guide, entra&icirc;ne et aide
+les joueurs &agrave; progresser.&quot;,</p>
+<p>        referee: &quot;personne qui surveille le bon d&eacute;roulement
+d&rsquo;un match et fait respecter les r&egrave;gles.&quot;,</p>
+<p>        fans: &quot;personnes qui soutiennent et encouragent une
+&eacute;quipe ou un joueur.&quot;,</p>
+<p>        club: &quot;organisation o&ugrave; des personnes se
+r&eacute;unissent pour pratiquer un sport ou une activit&eacute;.&quot;,</p>
+<p>        league: &quot;ensemble d&rsquo;&eacute;quipes ou de
+joueurs qui participent &agrave; une s&eacute;rie de comp&eacute;titions.&quot;</p>
+<p>      },</p>
+<p>      &quot;&#9917; Matchs et R&eacute;sultats&quot;: {</p>
+<p>        match: &quot;rencontre sportive entre deux &eacute;quipes
+ou deux joueurs.&quot;,</p>
+<p>        score: &quot;nombre de points ou de buts obtenus pendant
+un match.&quot;,</p>
+<p>        goal: &quot;action de marquer un point en envoyant le
+ballon dans le but.&quot;,</p>
+<p>        win: &quot;r&eacute;ussir &agrave; &ecirc;tre le meilleur
+dans une comp&eacute;tition ou un match.&quot;,</p>
+<p>        lose: &quot;ne pas r&eacute;ussir &agrave; gagner.&quot;,</p>
+<p>        draw: &quot;r&eacute;sultat o&ugrave; les deux &eacute;quipes
+ont le m&ecirc;me score.&quot;,</p>
+<p>        foul: &quot;action interdite ou incorrecte pendant un
+match.&quot;,</p>
+<p>        victory: &quot;moment o&ugrave; l&rsquo;on gagne une
+comp&eacute;tition ou un match.&quot;,</p>
+<p>        record: &quot;meilleure performance jamais r&eacute;alis&eacute;e
+dans une activit&eacute;.&quot;,</p>
+<p>        performance: &quot;mani&egrave;re dont une personne agit
+ou r&eacute;ussit dans une activit&eacute;.&quot;</p>
+<p>      },</p>
+<p>      &quot;&#127967;&#65039; Lieux et &Eacute;v&eacute;nements&quot;:
+{</p>
+<p>        stadium: &quot;grand lieu o&ugrave; les spectateurs
+viennent voir des &eacute;v&eacute;nements sportifs.&quot;,</p>
+<p>        tournament: &quot;s&eacute;rie de matchs entre plusieurs
+&eacute;quipes ou joueurs pour d&eacute;signer un gagnant.&quot;,</p>
+<p>        championship: &quot;comp&eacute;tition importante pour
+d&eacute;terminer le meilleur.&quot;,</p>
+<p>        competition: &quot;&eacute;v&eacute;nement o&ugrave;
+plusieurs personnes ou &eacute;quipes essaient de gagner.&quot;,</p>
+<p>        challenge: &quot;t&acirc;che difficile qui demande des
+efforts pour &ecirc;tre r&eacute;ussie.&quot;</p>
+<p>      },</p>
+<p>      &quot;&#129504; Entra&icirc;nement et Sant&eacute;&quot;: {</p>
+<p>        training: &quot;ensemble d&rsquo;exercices pour am&eacute;liorer
+ses capacit&eacute;s.&quot;,</p>
+<p>        exercise: &quot;activit&eacute; physique pour rester en
+forme ou s&rsquo;am&eacute;liorer.&quot;,</p>
+<p>        healthy: &quot;qui est en bonne sant&eacute;, sans
+maladie.&quot;,</p>
+<p>        fit: &quot;qui a une bonne condition physique.&quot;,</p>
+<p>        strong: &quot;qui a beaucoup de force physique.&quot;,</p>
+<p>        fast: &quot;qui se d&eacute;place rapidement.&quot;,</p>
+<p>        injury: &quot;dommage physique caus&eacute; au corps.&quot;,</p>
+<p>        body: &quot;ensemble des parties physiques d&rsquo;une
+personne.&quot;,</p>
+<p>        mind: &quot;capacit&eacute; de penser, r&eacute;fl&eacute;chir
+et ressentir.&quot;,</p>
+<p>        energy: &quot;force n&eacute;cessaire pour bouger, penser
+ou agir.&quot;</p>
+<p>      },</p>
+<p>      &quot;&#128172; Attitude et Motivation&quot;: {</p>
+<p>        rules: &quot;instructions &agrave; suivre pour que tout se
+passe correctement.&quot;,</p>
+<p>        sporty: &quot;qui aime faire du sport ou &ecirc;tre
+actif.&quot;,</p>
+<p>        support: &quot;aide ou encouragement donn&eacute; &agrave;
+quelqu&rsquo;un.&quot;,</p>
+<p>        cheer: &quot;montrer son enthousiasme en criant ou
+applaudissant.&quot;,</p>
+<p>        effort: &quot;&eacute;nergie ou travail fourni pour
+r&eacute;ussir quelque chose.&quot;,</p>
+<p>        practice: &quot;r&eacute;p&eacute;tition d&rsquo;une
+activit&eacute; pour s&rsquo;am&eacute;liorer.&quot;,</p>
+<p>        teamwork: &quot;travail fait ensemble avec les autres pour
+r&eacute;ussir.&quot;,</p>
+<p>        strategy: &quot;plan r&eacute;fl&eacute;chi pour atteindre
+un objectif.&quot;,</p>
+<p>        motivation: &quot;envie ou raison qui pousse &agrave;
+agir.&quot;,</p>
+<p>        determination: &quot;volont&eacute; forte de ne pas
+abandonner.&quot;,</p>
+<p>        celebrate: &quot;montrer sa joie apr&egrave;s une
+r&eacute;ussite.&quot;,</p>
+<p>        spirit: &quot;attitude positive et motiv&eacute;e dans une
+activit&eacute;.&quot;,</p>
+<p>        rival: &quot;personne ou &eacute;quipe contre qui on veut
+gagner.&quot;,</p>
+<p>        professional: &quot;personne qui fait une activit&eacute;
+comme m&eacute;tier.&quot;,</p>
+<p>        hobby: &quot;activit&eacute; qu&rsquo;on fait pour le
+plaisir pendant son temps libre.&quot;,</p>
+<p>        success: &quot;fait d&rsquo;atteindre un but ou de r&eacute;ussir
+quelque chose.&quot;</p>
+<p>      }</p>
+<p>    };</p>
+<p><br/>
+<br/>
+
+</p>
+<p>    let currentTheme = &quot;&quot;;</p>
+<p>    let currentWord = &quot;&quot;;</p>
+<p>    let score = 0;</p>
+<p>    let questions = [];</p>
+<p><br/>
+<br/>
+
+</p>
+<p>    document.getElementById(&quot;startBtn&quot;).onclick = () =&gt;
+{</p>
+<p>      score = 0;</p>
+<p>      const themeNames = Object.keys(themes);</p>
+<p>      currentTheme = themeNames[Math.floor(Math.random() *
+themeNames.length)];</p>
+<p>      questions = Object.entries(themes[currentTheme]);</p>
+<p>      shuffleArray(questions);</p>
+<p>      document.getElementById(&quot;theme&quot;).textContent =
+`Th&egrave;me : ${currentTheme}`;</p>
+<p>      nextQuestion();</p>
+<p>    };</p>
+<p><br/>
+<br/>
+
+</p>
+<p>    function nextQuestion() {</p>
+<p>      if (questions.length === 0) {</p>
+<p>        document.getElementById(&quot;definition&quot;).textContent
+= &quot;&#127881; Bravo ! Tu as termin&eacute; le jeu.&quot;;</p>
+<p>        document.getElementById(&quot;choices&quot;).innerHTML =
+&quot;&quot;;</p>
+<p>        document.getElementById(&quot;counter&quot;).textContent =
+&quot;&quot;;</p>
+<p>        document.getElementById(&quot;result&quot;).textContent =
+`Score final : ${score}`;</p>
+<p>        return;</p>
+<p>      }</p>
+<p><br/>
+<br/>
+
+</p>
+<p>      const [word, definition] = questions.pop();</p>
+<p>      currentWord = word;</p>
+<p>      document.getElementById(&quot;definition&quot;).textContent
+= definition;</p>
+<p>      document.getElementById(&quot;counter&quot;).textContent =
+`Questions restantes : ${questions.length + 1}`;</p>
+<p><br/>
+<br/>
+
+</p>
+<p>      const choicesContainer = document.getElementById(&quot;choices&quot;);</p>
+<p>      choicesContainer.innerHTML = &quot;&quot;;</p>
+<p><br/>
+<br/>
+
+</p>
+<p>      const words = Object.keys(themes[currentTheme]);</p>
+<p>      shuffleArray(words);</p>
+<p><br/>
+<br/>
+
+</p>
+<p>      words.forEach(w =&gt; {</p>
+<p>        const btn = document.createElement(&quot;button&quot;);</p>
+<p>        btn.textContent = w;</p>
+<p>        btn.onclick = () =&gt; {</p>
+<p>          if (w === currentWord) {</p>
+<p>            score++;</p>
+<p>            document.getElementById(&quot;result&quot;).textContent
+= &quot;&#9989; Bonne r&eacute;ponse !&quot;;</p>
+<p>          } else {</p>
+<p>            document.getElementById(&quot;result&quot;).textContent
+= `&#10060; Mauvaise r&eacute;ponse. C'&eacute;tait :
+${currentWord}`;</p>
+<p>          }</p>
+<p>          setTimeout(() =&gt; {</p>
+<p>            document.getElementById(&quot;result&quot;).textContent
+= &quot;&quot;;</p>
+<p>            nextQuestion();</p>
+<p>          }, 1000);</p>
+<p>        };</p>
+<p>        choicesContainer.appendChild(btn);</p>
+<p>      });</p>
+<p>    }</p>
+<p><br/>
+<br/>
+
+</p>
+<p>    function shuffleArray(array) {</p>
+<p>      for (let i = array.length - 1; i &gt; 0; i--) {</p>
+<p>        const j = Math.floor(Math.random() * (i + 1));</p>
+<p>        [array[i], array[j]] = [array[j], array[i]];</p>
+<p>      }</p>
+<p>    }</p>
+<p>  &lt;/script&gt;</p>
+<p>&lt;/body&gt;</p>
+<p>&lt;/html&gt;</p>
+</body>
+</html>
